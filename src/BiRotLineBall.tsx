@@ -25,4 +25,4 @@ const BiRotLineBall: React.FC<BRLBProps> = (props: BRLBProps) => {
     )
 }
 
-export default BiRotLineBall
+export default withContext(BiRotLineBall)
