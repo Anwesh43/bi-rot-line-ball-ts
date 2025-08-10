@@ -5,6 +5,11 @@ export interface UseAnimatedScaleProps {
     start: () => void
 }
 
+export interface UseDimensionProps {
+    w: number,
+    h: number
+}
+
 export const useAnimatedScale = (scGap: number = 0.01, delay: number = 20): UseAnimatedScaleProps => {
     const [scale, setScale] = useState<number>(0)
     const [animated, setAnimated] = useState<boolean>(false)
@@ -25,5 +30,23 @@ export const useAnimatedScale = (scGap: number = 0.01, delay: number = 20): UseA
                 }, delay)
             }
         }
+    }
+}
+
+export const useDimension = () => {
+    const [w, setW] = useState<number>(window.innerWidth)
+    const [h, setH] = useState<number>(window.innerHeight)
+    useEffect(() => {
+        const resizeListener = () => {
+            setW(window.innerWidth)
+            setH(window.innerHeight)
+        }
+        window.addEventListener('resize', resizeListener, false)
+        return () => {
+            window.removeEventListener('resize', resizeListener)
+        }
+    }, [])
+    return {
+        w, h
     }
 }
