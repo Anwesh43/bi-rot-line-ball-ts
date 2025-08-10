@@ -82,7 +82,8 @@ export const useStyle = (w: number, h: number, scale: number): UseStyleProps => 
                 left: `${-circleSize}px`,
                 width: `${2 * circleSize}px`,
                 height: `${2 * circleSize}px`,
-                background
+                background,
+                borderRadius: '50%'
             }
         },
         lineParentStyle(i: number): CSSProperties {
@@ -99,7 +100,8 @@ export const useStyle = (w: number, h: number, scale: number): UseStyleProps => 
                 top: `${-lineHeight}px`,
                 left: `${-lineWidth / 2}px`,
                 width: `${lineWidth}px`,
-                height: `${lineHeight}px`
+                height: `${lineHeight}px`,
+                background
             }
         }
     }
